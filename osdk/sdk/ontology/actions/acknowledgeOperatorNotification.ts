@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace acknowledgeOperatorNotification {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    acknowledged: {
+      displayName: 'Acknowledged';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +34,12 @@ export namespace acknowledgeOperatorNotification {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    emittedAt: {
+      displayName: 'EmittedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -41,16 +59,22 @@ export namespace acknowledgeOperatorNotification {
       nullable: false;
       type: 'string';
     };
-    isAcknowledged: {
-      displayName: 'IsAcknowledged';
+    messageBody: {
+      displayName: 'MessageBody';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
-    messageText: {
-      displayName: 'MessageText';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     severity: {
@@ -74,12 +98,18 @@ export namespace acknowledgeOperatorNotification {
   };
 
   /**
-   * Marks an operator notification as acknowledged, clearing it from the pending queue.
+   * Marks an operator notification as acknowledged by the human operator.
    */
   export interface Params {
+    readonly acknowledged: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly emittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -87,9 +117,11 @@ export namespace acknowledgeOperatorNotification {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAcknowledged: ActionParam.PrimitiveType<'boolean'>;
+    readonly messageBody: ActionParam.PrimitiveType<'string'>;
 
-    readonly messageText: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly severity: ActionParam.PrimitiveType<'string'>;
 
@@ -101,7 +133,7 @@ export namespace acknowledgeOperatorNotification {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks an operator notification as acknowledged, clearing it from the pending queue.
+     * Marks an operator notification as acknowledged by the human operator.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: acknowledgeOperatorNotification.Params,
@@ -116,19 +148,23 @@ export namespace acknowledgeOperatorNotification {
 }
 
 /**
- * Marks an operator notification as acknowledged, clearing it from the pending queue.
+ * Marks an operator notification as acknowledged by the human operator.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} acknowledged
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} [emittedAt]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isAcknowledged
- * @param {ActionParam.PrimitiveType<"string">} messageText
+ * @param {ActionParam.PrimitiveType<"string">} messageBody
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} severity
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -136,8 +172,8 @@ export namespace acknowledgeOperatorNotification {
 export interface acknowledgeOperatorNotification extends ActionDefinition<acknowledgeOperatorNotification.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'acknowledgeOperatorNotification';
-    description: 'Marks an operator notification as acknowledged, clearing it from the pending queue.';
-    displayName: 'Acknowledge Notification';
+    description: 'Marks an operator notification as acknowledged by the human operator.';
+    displayName: 'Acknowledge Operator Notification';
     modifiedEntities: {
       OperatorNotification: {
         created: true;

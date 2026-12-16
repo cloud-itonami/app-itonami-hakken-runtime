@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BrandProduct } from './BrandProduct.js';
 import type { SalesPhase } from './SalesPhase.js';
-import type { PromotionRecord } from './PromotionRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,32 +18,44 @@ import type {
 
 export namespace OemCandidate {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'discoveredAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'evaluatedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
+    | 'ontologyVerificationState'
     | 'qualityScore'
-    | 'sourceUrl'
-    | 'unitCostYen'
+    | 'repositoryAnchorId'
+    | 'sourceItemId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly brandProduct: $SingleLinkAccessor<BrandProduct>;
-    readonly promotionRecord: $SingleLinkAccessor<PromotionRecord>;
-    readonly salesPhases: SalesPhase.ObjectSet;
+    readonly parentBrandProduct: $SingleLinkAccessor<BrandProduct>;
+    readonly phaseRecords: SalesPhase.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DiscoveredAt'
+     */
+    readonly discoveredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -60,12 +71,6 @@ export namespace OemCandidate {
     /**
      *   property status: active
      *
-     *   display name: 'EvaluatedAt'
-     */
-    readonly evaluatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -78,9 +83,9 @@ export namespace OemCandidate {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +95,15 @@ export namespace OemCandidate {
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitCostYen'
+     *   display name: 'SourceItemId'
      */
-    readonly unitCostYen: $PropType['integer'] | undefined;
+    readonly sourceItemId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +146,7 @@ export interface OemCandidate extends $ObjectTypeDefinition {
     strictProps: OemCandidate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OemCandidate';
-    description: 'An OEM (original equipment manufacturer) candidate row that is evaluated against brand products for sales-phase routing.';
+    description: 'An original-equipment-manufacturer candidate sourced for potential brand-product substitution.';
     displayName: 'OEM Candidate';
     icon: {
       type: 'blueprint';
@@ -150,15 +155,14 @@ export interface OemCandidate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      brandProduct: $ObjectMetadata.Link<BrandProduct, false>;
-      promotionRecord: $ObjectMetadata.Link<PromotionRecord, false>;
-      salesPhases: $ObjectMetadata.Link<SalesPhase, true>;
+      parentBrandProduct: $ObjectMetadata.Link<BrandProduct, false>;
+      phaseRecords: $ObjectMetadata.Link<SalesPhase, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +171,21 @@ export interface OemCandidate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DiscoveredAt'
+       */
+      discoveredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +201,6 @@ export interface OemCandidate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvaluatedAt'
-       */
-      evaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,9 +213,9 @@ export interface OemCandidate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +225,15 @@ export interface OemCandidate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitCostYen'
+       *   display name: 'SourceItemId'
        */
-      unitCostYen: $PropertyDef<'integer', 'nullable', 'single'>;
+      sourceItemId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

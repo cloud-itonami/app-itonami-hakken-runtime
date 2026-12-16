@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OemCandidate } from './OemCandidate.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +19,41 @@ import type {
 
 export namespace BrandProduct {
   export type PropertyKeys =
-    | 'brandName'
+    | 'approved'
+    | 'canonicalTargetId'
     | 'category'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastUpdated'
-    | 'retailPriceYen'
+    | 'lastReviewedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'retailPrice'
+    | 'sku'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly oemCandidates: OemCandidate.ObjectSet;
+    readonly candidateRecords: OemCandidate.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BrandName'
+     *   display name: 'Approved'
      */
-    readonly brandName: $PropType['string'] | undefined;
+    readonly approved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +93,33 @@ export namespace BrandProduct {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LastReviewedAt'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly lastReviewedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetailPriceYen'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly retailPriceYen: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RetailPrice'
+     */
+    readonly retailPrice: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Sku'
+     */
+    readonly sku: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +162,7 @@ export interface BrandProduct extends $ObjectTypeDefinition {
     strictProps: BrandProduct.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BrandProduct';
-    description: 'A branded product entry in the catalog that serves as the reference side of the OEM matching process.';
+    description: 'A branded product line item that serves as the reference entity for OEM candidate matching.';
     displayName: 'Brand Product';
     icon: {
       type: 'blueprint';
@@ -146,13 +171,15 @@ export interface BrandProduct extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      oemCandidates: $ObjectMetadata.Link<OemCandidate, true>;
+      candidateRecords: $ObjectMetadata.Link<OemCandidate, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +188,15 @@ export interface BrandProduct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BrandName'
+       *   display name: 'Approved'
        */
-      brandName: $PropertyDef<'string', 'nullable', 'single'>;
+      approved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +236,33 @@ export interface BrandProduct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LastReviewedAt'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastReviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetailPriceYen'
+       *   display name: 'RepositoryAnchorId'
        */
-      retailPriceYen: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RetailPrice'
+       */
+      retailPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Sku'
+       */
+      sku: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

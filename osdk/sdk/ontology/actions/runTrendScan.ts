@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runTrendScan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -47,8 +53,20 @@ export namespace runTrendScan {
       nullable: false;
       type: 'string';
     };
-    outputRowCount: {
-      displayName: 'OutputRowCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    stageCount: {
+      displayName: 'StageCount';
       multiplicity: false;
       nullable: true;
       type: 'integer';
@@ -86,9 +104,11 @@ export namespace runTrendScan {
   };
 
   /**
-   * Invokes the trend_scan pipeline stage for a specific set of product rows, producing trend analysis output state.
+   * Invokes the trend_scan pipeline task and records the resulting pipeline run.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -101,7 +121,11 @@ export namespace runTrendScan {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly outputRowCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly stageCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -117,7 +141,7 @@ export namespace runTrendScan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Invokes the trend_scan pipeline stage for a specific set of product rows, producing trend analysis output state.
+     * Invokes the trend_scan pipeline task and records the resulting pipeline run.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runTrendScan.Params,
@@ -132,19 +156,22 @@ export namespace runTrendScan {
 }
 
 /**
- * Invokes the trend_scan pipeline stage for a specific set of product rows, producing trend analysis output state.
+ * Invokes the trend_scan pipeline task and records the resulting pipeline run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [outputRowCount]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [stageCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"string">} taskName
@@ -154,7 +181,7 @@ export namespace runTrendScan {
 export interface runTrendScan extends ActionDefinition<runTrendScan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runTrendScan';
-    description: 'Invokes the trend_scan pipeline stage for a specific set of product rows, producing trend analysis output state.';
+    description: 'Invokes the trend_scan pipeline task and records the resulting pipeline run.';
     displayName: 'Run Trend Scan';
     modifiedEntities: {
       PipelineRun: {

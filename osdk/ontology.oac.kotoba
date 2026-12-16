@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.hakkenruntime.ontology
+(ontology cloud.itonami.hakkenoemsalesphase.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-hakken-runtime")
-  (:iri-base "https://itonami.cloud/ns/hakken-runtime#")
+  (:iri-base "https://itonami.cloud/ns/hakken-oem-sales-phase#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :hakken-runtime/BrandProduct
+  (class :hakken-oem-sales-phase/BrandProduct
     (:extends [:kotoba/Resource])
-    (:implements [:hakken-runtime/DomainGovernedArtifact])
-    (:primary-key :hakken-runtime/entityId)
-    (:required [:hakken-runtime/entityId :hakken-runtime/category :hakken-runtime/brandName :hakken-runtime/retailPriceYen :hakken-runtime/isActive :hakken-runtime/lastUpdated])
-    (:invariant "The decision kernel must remain a pure function with no external I/O; all data is passed in and all results are returned in the state map.")
-    (:meaning "Pure-function decision core that orchestrates the 8-stage pipeline without external side effects."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hakken-oem-sales-phase/entityId)
+    (:required [:hakken-oem-sales-phase/entityId :hakken-oem-sales-phase/sku :hakken-oem-sales-phase/category :hakken-oem-sales-phase/retailPrice :hakken-oem-sales-phase/approved :hakken-oem-sales-phase/lastReviewedAt])
+    (:invariant "A BrandProduct must have approved=true before any OemCandidate can be matched against it.")
+    (:meaning "governance"))
 
-  (class :hakken-runtime/OemCandidate
+  (class :hakken-oem-sales-phase/OemCandidate
     (:extends [:kotoba/Resource])
-    (:implements [:hakken-runtime/DomainGovernedArtifact])
-    (:primary-key :hakken-runtime/entityId)
-    (:required [:hakken-runtime/entityId :hakken-runtime/sourceUrl :hakken-runtime/unitCostYen :hakken-runtime/qualityScore :hakken-runtime/isApproved :hakken-runtime/evaluatedAt])
-    (:invariant "A candidate cannot be promoted to a phase whose isActive is false, and promotionScore must be >= promotionThreshold.")
-    (:meaning "Enforces that an OEM candidate only advances to a sales phase when its promotion score meets or exceeds the phase threshold."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hakken-oem-sales-phase/entityId)
+    (:required [:hakken-oem-sales-phase/entityId :hakken-oem-sales-phase/sourceItemId :hakken-oem-sales-phase/qualityScore :hakken-oem-sales-phase/discoveredAt])
+    (:invariant "An OemCandidate with egressPermitted=false must not have its sourceItemId exposed outside the ontology boundary.")
+    (:meaning "security"))
 
-  (class :hakken-runtime/SalesPhase
+  (class :hakken-oem-sales-phase/SalesPhase
     (:extends [:kotoba/Resource])
-    (:implements [:hakken-runtime/DomainGovernedArtifact])
-    (:primary-key :hakken-runtime/entityId)
-    (:required [:hakken-runtime/entityId :hakken-runtime/phaseCode :hakken-runtime/phaseLabel :hakken-runtime/promotionThreshold :hakken-runtime/isActive])
-    (:invariant "isApproved can only be true after qualityScore is set and isApproved was previously false.")
-    (:meaning "Tracks whether an OEM candidate has passed all approval gates including quality evaluation and supplier verification."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hakken-oem-sales-phase/entityId)
+    (:required [:hakken-oem-sales-phase/entityId :hakken-oem-sales-phase/phaseName :hakken-oem-sales-phase/phaseOrder :hakken-oem-sales-phase/isActive :hakken-oem-sales-phase/activationDate])
+    (:invariant "SalesPhase records must form a totally ordered sequence by phaseOrder with no gaps or duplicates.")
+    (:meaning "structural"))
 
-  (class :hakken-runtime/PipelineRun
+  (class :hakken-oem-sales-phase/PromotionRecord
     (:extends [:kotoba/Resource])
-    (:implements [:hakken-runtime/DomainGovernedArtifact])
-    (:primary-key :hakken-runtime/entityId)
-    (:required [:hakken-runtime/entityId :hakken-runtime/taskName :hakken-runtime/status :hakken-runtime/startedAt :hakken-runtime/completedAt :hakken-runtime/outputRowCount])
-    (:invariant "status transitions must follow the order: pending -> running -> (completed | failed); completedAt is null until status is completed or faile")
-    (:meaning "Manages the lifecycle of a pipeline execution from initiation through completion or failure."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hakken-oem-sales-phase/entityId)
+    (:required [:hakken-oem-sales-phase/entityId :hakken-oem-sales-phase/promotionScore :hakken-oem-sales-phase/promotedAt :hakken-oem-sales-phase/isReversible])
+    (:invariant "A PromotionRecord with isReversible=false must not be deleted; it can only be superseded.")
+    (:meaning "lifecycle"))
 
-  (class :hakken-runtime/OperatorNotification
+  (class :hakken-oem-sales-phase/PipelineRun
     (:extends [:kotoba/Resource])
-    (:implements [:hakken-runtime/DomainGovernedArtifact])
-    (:primary-key :hakken-runtime/entityId)
-    (:required [:hakken-runtime/entityId :hakken-runtime/messageText :hakken-runtime/severity :hakken-runtime/isAcknowledged])
-    (:invariant "severity must be one of info, warning, or critical; critical notifications cannot be auto-acknowledged.")
-    (:meaning "Classifies operator notifications by severity and determines routing and escalation behavior."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hakken-oem-sales-phase/entityId)
+    (:required [:hakken-oem-sales-phase/entityId :hakken-oem-sales-phase/taskName :hakken-oem-sales-phase/status :hakken-oem-sales-phase/startedAt :hakken-oem-sales-phase/completedAt :hakken-oem-sales-phase/stageCount])
+    (:invariant "A PipelineRun with status='completed' must have a non-null completedAt timestamp.")
+    (:meaning "operational"))
 
-  (class :hakken-runtime/PromotionRecord
+  (class :hakken-oem-sales-phase/OperatorNotification
     (:extends [:kotoba/Resource])
-    (:implements [:hakken-runtime/DomainGovernedArtifact])
-    (:primary-key :hakken-runtime/entityId)
-    (:required [:hakken-runtime/entityId :hakken-runtime/promotionScore :hakken-runtime/promotedAt :hakken-runtime/isReversible])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hakken-oem-sales-phase/entityId)
+    (:required [:hakken-oem-sales-phase/entityId :hakken-oem-sales-phase/severity :hakken-oem-sales-phase/messageBody :hakken-oem-sales-phase/acknowledged :hakken-oem-sales-phase/emittedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A record of a single OEM candidate being promoted to a sales phase, produced by the phase_promotion pipeline stage."))
+    (:meaning "An alert or advisory message emitted to the human operator during pipeline execution."))
 
-  (relation :hakken-runtime/brandProductHasOemCandidate
-    (:from :hakken-runtime/BrandProduct)
-    (:to :hakken-runtime/OemCandidate)
-    (:foreign-key :hakken-runtime/entityId))
+  (relation :hakken-oem-sales-phase/brandProductHasOemCandidate
+    (:from :hakken-oem-sales-phase/BrandProduct)
+    (:to :hakken-oem-sales-phase/OemCandidate)
+    (:foreign-key :hakken-oem-sales-phase/entityId))
 
-  (relation :hakken-runtime/oemCandidateRoutedToSalesPhase
-    (:from :hakken-runtime/OemCandidate)
-    (:to :hakken-runtime/SalesPhase)
-    (:foreign-key :hakken-runtime/entityId))
+  (relation :hakken-oem-sales-phase/oemCandidatePromotedToSalesPhase
+    (:from :hakken-oem-sales-phase/OemCandidate)
+    (:to :hakken-oem-sales-phase/SalesPhase)
+    (:foreign-key :hakken-oem-sales-phase/entityId))
 
-  (relation :hakken-runtime/pipelineRunProducedPromotion
-    (:from :hakken-runtime/PipelineRun)
-    (:to :hakken-runtime/PromotionRecord)
-    (:foreign-key :hakken-runtime/entityId))
+  (relation :hakken-oem-sales-phase/pipelineRunProducedPromotionRecord
+    (:from :hakken-oem-sales-phase/PipelineRun)
+    (:to :hakken-oem-sales-phase/PromotionRecord)
+    (:foreign-key :hakken-oem-sales-phase/entityId))
 
-  (relation :hakken-runtime/pipelineRunGeneratedNotification
-    (:from :hakken-runtime/PipelineRun)
-    (:to :hakken-runtime/OperatorNotification)
-    (:foreign-key :hakken-runtime/entityId))
+  (relation :hakken-oem-sales-phase/pipelineRunEmittedOperatorNotification
+    (:from :hakken-oem-sales-phase/PipelineRun)
+    (:to :hakken-oem-sales-phase/OperatorNotification)
+    (:foreign-key :hakken-oem-sales-phase/entityId))
 
-  (relation :hakken-runtime/promotionRecordForOemCandidate
-    (:from :hakken-runtime/PromotionRecord)
-    (:to :hakken-runtime/OemCandidate)
-    (:foreign-key :hakken-runtime/entityId))
+  (relation :hakken-oem-sales-phase/promotionRecordAssignedToSalesPhase
+    (:from :hakken-oem-sales-phase/PromotionRecord)
+    (:to :hakken-oem-sales-phase/SalesPhase)
+    (:foreign-key :hakken-oem-sales-phase/entityId))
 
-  (action :hakken-runtime/discover-oem-candidates
-    (:target :hakken-runtime/OemCandidate)
+  (cross-relation :hakken-oem-sales-phase/hakkenOemSalesPhaseToRepositoryAnchor
+    (:from :hakken-oem-sales-phase/BrandProduct)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :hakken-oem-sales-phase/repositoryAnchorId))
+
+  (cross-relation :hakken-oem-sales-phase/hakkenOemSalesPhaseToCanonicalParent
+    (:from :hakken-oem-sales-phase/BrandProduct)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :hakken-oem-sales-phase/canonicalTargetId))
+
+  (action :hakken-oem-sales-phase/discover-oem-candidates
+    (:target :hakken-oem-sales-phase/OemCandidate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates the discovery pipeline task for a given product category, matching brand products against OEM candidates across all 8 pipeline stages."))
+    (:meaning "Initiates supplier search to discover new OEM candidates matching a brand product category."))
 
-  (action :hakken-runtime/promote-to-sales-phase
-    (:target :hakken-runtime/PromotionRecord)
+  (action :hakken-oem-sales-phase/evaluate-candidate-quality
+    (:target :hakken-oem-sales-phase/OemCandidate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Executes the phase_promotion pipeline stage to promote qualifying OEM candidate rows into the next sales phase."))
+    (:meaning "Runs quality evaluation on an OEM candidate and updates the qualityScore property."))
 
-  (action :hakken-runtime/acknowledge-operator-notification
-    (:target :hakken-runtime/OperatorNotification)
+  (action :hakken-oem-sales-phase/promote-to-sales-phase
+    (:target :hakken-oem-sales-phase/PromotionRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks an operator notification as acknowledged, clearing it from the pending queue."))
+    (:meaning "Creates a promotion record when an OEM candidate meets phase-promotion criteria."))
 
-  (action :hakken-runtime/run-trend-scan
-    (:target :hakken-runtime/PipelineRun)
+  (action :hakken-oem-sales-phase/run-trend-scan
+    (:target :hakken-oem-sales-phase/PipelineRun)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Invokes the trend_scan pipeline stage for a specific set of product rows, producing trend analysis output state."))
+    (:meaning "Invokes the trend_scan pipeline task and records the resulting pipeline run."))
 
-  (action :hakken-runtime/evaluate-candidate-quality
-    (:target :hakken-runtime/OemCandidate)
+  (action :hakken-oem-sales-phase/acknowledge-operator-notification
+    (:target :hakken-oem-sales-phase/OperatorNotification)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Triggers the quality_eval pipeline stage to compute and assign a quality score to an OEM candidate."))
+    (:meaning "Marks an operator notification as acknowledged by the human operator."))
 
 )

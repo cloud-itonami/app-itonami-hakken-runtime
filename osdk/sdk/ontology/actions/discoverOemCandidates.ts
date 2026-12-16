@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace discoverOemCandidates {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    discoveredAt: {
+      displayName: 'DiscoveredAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -29,12 +41,6 @@ export namespace discoverOemCandidates {
       nullable: false;
       type: 'string';
     };
-    evaluatedAt: {
-      displayName: 'EvaluatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,11 +53,11 @@ export namespace discoverOemCandidates {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     qualityScore: {
       displayName: 'QualityScore';
@@ -59,17 +65,17 @@ export namespace discoverOemCandidates {
       nullable: false;
       type: 'double';
     };
-    sourceUrl: {
-      displayName: 'SourceUrl';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceItemId: {
+      displayName: 'SourceItemId';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    unitCostYen: {
-      displayName: 'UnitCostYen';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +92,30 @@ export namespace discoverOemCandidates {
   };
 
   /**
-   * Initiates the discovery pipeline task for a given product category, matching brand products against OEM candidates across all 8 pipeline stages.
+   * Initiates supplier search to discover new OEM candidates matching a brand product category.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly discoveredAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly evaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly qualityScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly sourceUrl: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly unitCostYen: ActionParam.PrimitiveType<'integer'>;
+    readonly sourceItemId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace discoverOemCandidates {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates the discovery pipeline task for a given product category, matching brand products against OEM candidates across all 8 pipeline stages.
+     * Initiates supplier search to discover new OEM candidates matching a brand product category.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: discoverOemCandidates.Params,
@@ -132,29 +140,30 @@ export namespace discoverOemCandidates {
 }
 
 /**
- * Initiates the discovery pipeline task for a given product category, matching brand products against OEM candidates across all 8 pipeline stages.
+ * Initiates supplier search to discover new OEM candidates matching a brand product category.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} discoveredAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} [evaluatedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} qualityScore
- * @param {ActionParam.PrimitiveType<"string">} sourceUrl
- * @param {ActionParam.PrimitiveType<"integer">} unitCostYen
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceItemId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface discoverOemCandidates extends ActionDefinition<discoverOemCandidates.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'discoverOemCandidates';
-    description: 'Initiates the discovery pipeline task for a given product category, matching brand products against OEM candidates across all 8 pipeline stages.';
+    description: 'Initiates supplier search to discover new OEM candidates matching a brand product category.';
     displayName: 'Discover OEM Candidates';
     modifiedEntities: {
       OemCandidate: {
