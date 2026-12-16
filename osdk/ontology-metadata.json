@@ -2,8 +2,8 @@
   "actionTypes": {
     "acknowledge-operator-notification": {
       "apiName": "acknowledge-operator-notification",
-      "description": "Marks an operator notification as acknowledged, clearing it from the pending queue.",
-      "displayName": "Acknowledge Notification",
+      "description": "Marks an operator notification as acknowledged by the human operator.",
+      "displayName": "Acknowledge Operator Notification",
       "operations": [
         {
           "objectTypeApiName": "OperatorNotification",
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "acknowledged": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Acknowledged",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -27,6 +45,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "emittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EmittedAt",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -100,22 +127,31 @@
             }
           }
         },
-        "isAcknowledged": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsAcknowledged",
-          "required": true,
-          "typeClasses": []
-        },
-        "messageText": {
+        "messageBody": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MessageText",
+          "displayName": "MessageBody",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "severity": {
@@ -151,7 +187,7 @@
     },
     "discover-oem-candidates": {
       "apiName": "discover-oem-candidates",
-      "description": "Initiates the discovery pipeline task for a given product category, matching brand products against OEM candidates across all 8 pipeline stages.",
+      "description": "Initiates supplier search to discover new OEM candidates matching a brand product category.",
       "displayName": "Discover OEM Candidates",
       "operations": [
         {
@@ -160,12 +196,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "discoveredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DiscoveredAt",
           "required": true,
           "typeClasses": []
         },
@@ -185,15 +239,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "evaluatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EvaluatedAt",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -258,12 +303,12 @@
             }
           }
         },
-        "isApproved": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -276,21 +321,21 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceUrl": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceUrl",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "unitCostYen": {
+        "sourceItemId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "UnitCostYen",
+          "displayName": "SourceItemId",
           "required": true,
           "typeClasses": []
         },
@@ -318,7 +363,7 @@
     },
     "evaluate-candidate-quality": {
       "apiName": "evaluate-candidate-quality",
-      "description": "Triggers the quality_eval pipeline stage to compute and assign a quality score to an OEM candidate.",
+      "description": "Runs quality evaluation on an OEM candidate and updates the qualityScore property.",
       "displayName": "Evaluate Candidate Quality",
       "operations": [
         {
@@ -327,12 +372,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "discoveredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DiscoveredAt",
           "required": true,
           "typeClasses": []
         },
@@ -352,15 +415,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "evaluatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EvaluatedAt",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -425,12 +479,12 @@
             }
           }
         },
-        "isApproved": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -443,21 +497,21 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceUrl": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceUrl",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "unitCostYen": {
+        "sourceItemId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "UnitCostYen",
+          "displayName": "SourceItemId",
           "required": true,
           "typeClasses": []
         },
@@ -485,7 +539,7 @@
     },
     "promote-to-sales-phase": {
       "apiName": "promote-to-sales-phase",
-      "description": "Executes the phase_promotion pipeline stage to promote qualifying OEM candidate rows into the next sales phase.",
+      "description": "Creates a promotion record when an OEM candidate meets phase-promotion criteria.",
       "displayName": "Promote to Sales Phase",
       "operations": [
         {
@@ -494,6 +548,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -592,6 +655,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "promotedAt": {
           "dataType": {
             "type": "timestamp"
@@ -608,6 +680,15 @@
           "description": "",
           "displayName": "PromotionScore",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -634,7 +715,7 @@
     },
     "run-trend-scan": {
       "apiName": "run-trend-scan",
-      "description": "Invokes the trend_scan pipeline stage for a specific set of product rows, producing trend analysis output state.",
+      "description": "Invokes the trend_scan pipeline task and records the resulting pipeline run.",
       "displayName": "Run Trend Scan",
       "operations": [
         {
@@ -643,6 +724,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -741,12 +831,30 @@
             }
           }
         },
-        "outputRowCount": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "stageCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "OutputRowCount",
+          "displayName": "StageCount",
           "required": false,
           "typeClasses": []
         },
@@ -802,117 +910,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hakken-runtime under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BrandProduct": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -921,11 +1021,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "oemCandidates",
+          "apiName": "candidateRecords",
           "cardinality": "MANY",
-          "displayName": "oemCandidates",
+          "displayName": "candidateRecords",
           "linkTypeRid": "ri.BrandProduct.brand-product-has-oem-candidate.OemCandidate",
           "objectTypeApiName": "OemCandidate",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hakken-oem-sales-phase-to-repository-anchor.BrandProduct",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hakken-oem-sales-phase-to-canonical-parent.BrandProduct",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -933,7 +1051,7 @@
         "aliases": [],
         "apiName": "BrandProduct",
         "datasources": [],
-        "description": "A branded product entry in the catalog that serves as the reference side of the OEM matching process.",
+        "description": "A branded product line item that serves as the reference entity for OEM candidate matching.",
         "displayName": "Brand Product",
         "icon": {
           "color": "#2D72D2",
@@ -943,12 +1061,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "brandName": {
+          "approved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Approved",
+            "rid": "ri.BrandProduct.approved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BrandName",
-            "rid": "ri.BrandProduct.brandName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BrandProduct.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1027,36 +1157,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.BrandProduct.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastUpdated": {
+          "lastReviewedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.BrandProduct.lastUpdated",
+            "displayName": "LastReviewedAt",
+            "rid": "ri.BrandProduct.lastReviewedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retailPriceYen": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RetailPriceYen",
-            "rid": "ri.BrandProduct.retailPriceYen",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BrandProduct.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BrandProduct.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "retailPrice": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RetailPrice",
+            "rid": "ri.BrandProduct.retailPrice",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sku": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Sku",
+            "rid": "ri.BrandProduct.sku",
             "status": {
               "type": "active"
             },
@@ -1097,7 +1251,7 @@
     "OemCandidate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1106,29 +1260,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "brandProduct",
+          "apiName": "parentBrandProduct",
           "cardinality": "ONE",
-          "displayName": "brandProduct",
+          "displayName": "parentBrandProduct",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.BrandProduct.brand-product-has-oem-candidate.OemCandidate",
           "objectTypeApiName": "BrandProduct",
           "status": "ACTIVE"
         },
         {
-          "apiName": "salesPhases",
+          "apiName": "phaseRecords",
           "cardinality": "MANY",
-          "displayName": "salesPhases",
-          "linkTypeRid": "ri.OemCandidate.oem-candidate-routed-to-sales-phase.SalesPhase",
+          "displayName": "phaseRecords",
+          "linkTypeRid": "ri.OemCandidate.oem-candidate-promoted-to-sales-phase.SalesPhase",
           "objectTypeApiName": "SalesPhase",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "promotionRecord",
-          "cardinality": "ONE",
-          "displayName": "promotionRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PromotionRecord.promotion-record-for-oem-candidate.OemCandidate",
-          "objectTypeApiName": "PromotionRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1136,7 +1281,7 @@
         "aliases": [],
         "apiName": "OemCandidate",
         "datasources": [],
-        "description": "An OEM (original equipment manufacturer) candidate row that is evaluated against brand products for sales-phase routing.",
+        "description": "An original-equipment-manufacturer candidate sourced for potential brand-product substitution.",
         "displayName": "OEM Candidate",
         "icon": {
           "color": "#2D72D2",
@@ -1146,12 +1291,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OemCandidate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.OemCandidate.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "discoveredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DiscoveredAt",
+            "rid": "ri.OemCandidate.discoveredAt",
             "status": {
               "type": "active"
             },
@@ -1182,18 +1351,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evaluatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EvaluatedAt",
-            "rid": "ri.OemCandidate.evaluatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1218,12 +1375,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.OemCandidate.isApproved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OemCandidate.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1242,24 +1399,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceUrl": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceUrl",
-            "rid": "ri.OemCandidate.sourceUrl",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OemCandidate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unitCostYen": {
+          "sourceItemId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "UnitCostYen",
-            "rid": "ri.OemCandidate.unitCostYen",
+            "displayName": "SourceItemId",
+            "rid": "ri.OemCandidate.sourceItemId",
             "status": {
               "type": "active"
             },
@@ -1300,7 +1457,7 @@
     "OperatorNotification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1309,11 +1466,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "pipelineRun",
+          "apiName": "parentPipelineRun",
           "cardinality": "ONE",
-          "displayName": "pipelineRun",
+          "displayName": "parentPipelineRun",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PipelineRun.pipeline-run-generated-notification.OperatorNotification",
+          "linkTypeRid": "ri.PipelineRun.pipeline-run-emitted-operator-notification.OperatorNotification",
           "objectTypeApiName": "PipelineRun",
           "status": "ACTIVE"
         }
@@ -1322,7 +1479,7 @@
         "aliases": [],
         "apiName": "OperatorNotification",
         "datasources": [],
-        "description": "A notification record generated by the pipeline when an OEM candidate is approved or requires operator attention.",
+        "description": "An alert or advisory message emitted to the human operator during pipeline execution.",
         "displayName": "Operator Notification",
         "icon": {
           "color": "#2D72D2",
@@ -1332,6 +1489,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "acknowledged": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Acknowledged",
+            "rid": "ri.OperatorNotification.acknowledged",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OperatorNotification.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1350,6 +1531,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.OperatorNotification.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "emittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EmittedAt",
+            "rid": "ri.OperatorNotification.emittedAt",
             "status": {
               "type": "active"
             },
@@ -1392,24 +1585,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAcknowledged": {
+          "messageBody": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsAcknowledged",
-            "rid": "ri.OperatorNotification.isAcknowledged",
+            "displayName": "MessageBody",
+            "rid": "ri.OperatorNotification.messageBody",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "messageText": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MessageText",
-            "rid": "ri.OperatorNotification.messageText",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OperatorNotification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OperatorNotification.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1462,7 +1667,7 @@
     "PipelineRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1474,15 +1679,15 @@
           "apiName": "promotionRecords",
           "cardinality": "MANY",
           "displayName": "promotionRecords",
-          "linkTypeRid": "ri.PipelineRun.pipeline-run-produced-promotion.PromotionRecord",
+          "linkTypeRid": "ri.PipelineRun.pipeline-run-produced-promotion-record.PromotionRecord",
           "objectTypeApiName": "PromotionRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "notifications",
+          "apiName": "notificationRecords",
           "cardinality": "MANY",
-          "displayName": "notifications",
-          "linkTypeRid": "ri.PipelineRun.pipeline-run-generated-notification.OperatorNotification",
+          "displayName": "notificationRecords",
+          "linkTypeRid": "ri.PipelineRun.pipeline-run-emitted-operator-notification.OperatorNotification",
           "objectTypeApiName": "OperatorNotification",
           "status": "ACTIVE"
         }
@@ -1491,7 +1696,7 @@
         "aliases": [],
         "apiName": "PipelineRun",
         "datasources": [],
-        "description": "A single execution of the hakken 8-stage decision pipeline, capturing the full state from input to output.",
+        "description": "A single execution of the hakken decision pipeline across its eight stages.",
         "displayName": "Pipeline Run",
         "icon": {
           "color": "#2D72D2",
@@ -1501,6 +1706,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PipelineRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1573,12 +1790,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outputRowCount": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PipelineRun.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PipelineRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stageCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "OutputRowCount",
-            "rid": "ri.PipelineRun.outputRowCount",
+            "displayName": "StageCount",
+            "rid": "ri.PipelineRun.stageCount",
             "status": {
               "type": "active"
             },
@@ -1655,7 +1896,7 @@
     "PromotionRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1664,20 +1905,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "pipelineRun",
+          "apiName": "parentPipelineRun",
           "cardinality": "ONE",
-          "displayName": "pipelineRun",
+          "displayName": "parentPipelineRun",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PipelineRun.pipeline-run-produced-promotion.PromotionRecord",
+          "linkTypeRid": "ri.PipelineRun.pipeline-run-produced-promotion-record.PromotionRecord",
           "objectTypeApiName": "PipelineRun",
           "status": "ACTIVE"
         },
         {
-          "apiName": "oemCandidates",
+          "apiName": "phaseRecords",
           "cardinality": "MANY",
-          "displayName": "oemCandidates",
-          "linkTypeRid": "ri.PromotionRecord.promotion-record-for-oem-candidate.OemCandidate",
-          "objectTypeApiName": "OemCandidate",
+          "displayName": "phaseRecords",
+          "linkTypeRid": "ri.PromotionRecord.promotion-record-assigned-to-sales-phase.SalesPhase",
+          "objectTypeApiName": "SalesPhase",
           "status": "ACTIVE"
         }
       ],
@@ -1685,7 +1926,7 @@
         "aliases": [],
         "apiName": "PromotionRecord",
         "datasources": [],
-        "description": "A record of a single OEM candidate being promoted to a sales phase, produced by the phase_promotion pipeline stage.",
+        "description": "A record linking an OEM candidate to a sales phase after successful promotion evaluation.",
         "displayName": "Promotion Record",
         "icon": {
           "color": "#2D72D2",
@@ -1695,6 +1936,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PromotionRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1767,6 +2020,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PromotionRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "promotedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1785,6 +2050,18 @@
             },
             "displayName": "PromotionScore",
             "rid": "ri.PromotionRecord.promotionScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PromotionRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1825,7 +2102,7 @@
     "SalesPhase": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1834,12 +2111,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "oemCandidate",
+          "apiName": "parentCandidate",
           "cardinality": "ONE",
-          "displayName": "oemCandidate",
+          "displayName": "parentCandidate",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OemCandidate.oem-candidate-routed-to-sales-phase.SalesPhase",
+          "linkTypeRid": "ri.OemCandidate.oem-candidate-promoted-to-sales-phase.SalesPhase",
           "objectTypeApiName": "OemCandidate",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "parentPromotionRecord",
+          "cardinality": "ONE",
+          "displayName": "parentPromotionRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PromotionRecord.promotion-record-assigned-to-sales-phase.SalesPhase",
+          "objectTypeApiName": "PromotionRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1847,7 +2133,7 @@
         "aliases": [],
         "apiName": "SalesPhase",
         "datasources": [],
-        "description": "A defined sales phase (e.g., launch, growth, clearance) that an OEM candidate can be promoted into.",
+        "description": "A defined sales phase through which promoted OEM candidates are routed.",
         "displayName": "Sales Phase",
         "icon": {
           "color": "#2D72D2",
@@ -1857,6 +2143,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activationDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivationDate",
+            "rid": "ri.SalesPhase.activationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SalesPhase.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1929,36 +2239,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phaseCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhaseCode",
-            "rid": "ri.SalesPhase.phaseCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SalesPhase.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phaseLabel": {
+          "phaseName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhaseLabel",
-            "rid": "ri.SalesPhase.phaseLabel",
+            "displayName": "PhaseName",
+            "rid": "ri.SalesPhase.phaseName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "promotionThreshold": {
+          "phaseOrder": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "PromotionThreshold",
-            "rid": "ri.SalesPhase.promotionThreshold",
+            "displayName": "PhaseOrder",
+            "rid": "ri.SalesPhase.phaseOrder",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SalesPhase.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1995,54 +2317,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hakkenOemSalesPhaseGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hakkenOemSalesPhaseGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hakken-oem-sales-phase-to-repository-anchor.BrandProduct",
+          "objectTypeApiName": "BrandProduct",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hakkenOemSalesPhaseDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hakkenOemSalesPhaseDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hakken-oem-sales-phase-to-canonical-parent.BrandProduct",
+          "objectTypeApiName": "BrandProduct",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHakkenRuntime",
-    "description": "Ontology for the hakken decision kernel that matches brand products against OEM candidates and routes each candidate to the appropriate sales phase.",
+    "description": "Ontology for matching brand products against OEM candidates and routing them through sales-phase promotion decisions.",
     "displayName": "Hakken OEM Sales-Phase Decision Runtime",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hakken-runtime-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -18,13 +18,16 @@ import type {
 
 export namespace PipelineRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'outputRowCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'stageCount'
     | 'startedAt'
     | 'status'
     | 'taskName'
@@ -32,11 +35,17 @@ export namespace PipelineRun {
     | 'validationDigest';
 
   export interface Links {
-    readonly notifications: OperatorNotification.ObjectSet;
+    readonly notificationRecords: OperatorNotification.ObjectSet;
     readonly promotionRecords: PromotionRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +85,21 @@ export namespace PipelineRun {
     /**
      *   property status: active
      *
-     *   display name: 'OutputRowCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outputRowCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StageCount'
+     */
+    readonly stageCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface PipelineRun extends $ObjectTypeDefinition {
     strictProps: PipelineRun.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PipelineRun';
-    description: 'A single execution of the hakken 8-stage decision pipeline, capturing the full state from input to output.';
+    description: 'A single execution of the hakken decision pipeline across its eight stages.';
     displayName: 'Pipeline Run';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,25 @@ export interface PipelineRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      notifications: $ObjectMetadata.Link<OperatorNotification, true>;
+      notificationRecords: $ObjectMetadata.Link<OperatorNotification, true>;
       promotionRecords: $ObjectMetadata.Link<PromotionRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,9 +227,21 @@ export interface PipelineRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OutputRowCount'
+       *   display name: 'OntologyVerificationState'
        */
-      outputRowCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StageCount'
+       */
+      stageCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

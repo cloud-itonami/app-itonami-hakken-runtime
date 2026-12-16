@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PipelineRun } from './PipelineRun.js';
-import type { OemCandidate } from './OemCandidate.js';
+import type { SalesPhase } from './SalesPhase.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,23 +18,32 @@ import type {
 
 export namespace PromotionRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isReversible'
+    | 'ontologyVerificationState'
     | 'promotedAt'
     | 'promotionScore'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly oemCandidates: OemCandidate.ObjectSet;
-    readonly pipelineRun: $SingleLinkAccessor<PipelineRun>;
+    readonly parentPipelineRun: $SingleLinkAccessor<PipelineRun>;
+    readonly phaseRecords: SalesPhase.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,6 +83,12 @@ export namespace PromotionRecord {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PromotedAt'
      */
     readonly promotedAt: $PropType['timestamp'] | undefined;
@@ -83,6 +98,12 @@ export namespace PromotionRecord {
      *   display name: 'PromotionScore'
      */
     readonly promotionScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,7 +146,7 @@ export interface PromotionRecord extends $ObjectTypeDefinition {
     strictProps: PromotionRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PromotionRecord';
-    description: 'A record of a single OEM candidate being promoted to a sales phase, produced by the phase_promotion pipeline stage.';
+    description: 'A record linking an OEM candidate to a sales phase after successful promotion evaluation.';
     displayName: 'Promotion Record';
     icon: {
       type: 'blueprint';
@@ -134,19 +155,25 @@ export interface PromotionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      oemCandidates: $ObjectMetadata.Link<OemCandidate, true>;
-      pipelineRun: $ObjectMetadata.Link<PipelineRun, false>;
+      parentPipelineRun: $ObjectMetadata.Link<PipelineRun, false>;
+      phaseRecords: $ObjectMetadata.Link<SalesPhase, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,6 +213,12 @@ export interface PromotionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PromotedAt'
        */
       promotedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -195,6 +228,12 @@ export interface PromotionRecord extends $ObjectTypeDefinition {
        *   display name: 'PromotionScore'
        */
       promotionScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

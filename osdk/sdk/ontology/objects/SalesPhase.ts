@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OemCandidate } from './OemCandidate.js';
+import type { PromotionRecord } from './PromotionRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,39 @@ import type {
 
 export namespace SalesPhase {
   export type PropertyKeys =
+    | 'activationDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'phaseCode'
-    | 'phaseLabel'
-    | 'promotionThreshold'
+    | 'ontologyVerificationState'
+    | 'phaseName'
+    | 'phaseOrder'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly oemCandidate: $SingleLinkAccessor<OemCandidate>;
+    readonly parentCandidate: $SingleLinkAccessor<OemCandidate>;
+    readonly parentPromotionRecord: $SingleLinkAccessor<PromotionRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivationDate'
+     */
+    readonly activationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +90,27 @@ export namespace SalesPhase {
     /**
      *   property status: active
      *
-     *   display name: 'PhaseCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseLabel'
+     *   display name: 'PhaseName'
      */
-    readonly phaseLabel: $PropType['string'] | undefined;
+    readonly phaseName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PromotionThreshold'
+     *   display name: 'PhaseOrder'
      */
-    readonly promotionThreshold: $PropType['double'] | undefined;
+    readonly phaseOrder: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface SalesPhase extends $ObjectTypeDefinition {
     strictProps: SalesPhase.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SalesPhase';
-    description: 'A defined sales phase (e.g., launch, growth, clearance) that an OEM candidate can be promoted into.';
+    description: 'A defined sales phase through which promoted OEM candidates are routed.';
     displayName: 'Sales Phase';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,31 @@ export interface SalesPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      oemCandidate: $ObjectMetadata.Link<OemCandidate, false>;
+      parentCandidate: $ObjectMetadata.Link<OemCandidate, false>;
+      parentPromotionRecord: $ObjectMetadata.Link<PromotionRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivationDate'
+       */
+      activationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +226,27 @@ export interface SalesPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PhaseCode'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseLabel'
+       *   display name: 'PhaseName'
        */
-      phaseLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PromotionThreshold'
+       *   display name: 'PhaseOrder'
        */
-      promotionThreshold: $PropertyDef<'double', 'nullable', 'single'>;
+      phaseOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

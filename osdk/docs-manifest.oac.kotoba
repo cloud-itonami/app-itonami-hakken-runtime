@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-hakken-runtime
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.hakkenoemsalesphase.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-hakken-runtime")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 4330)
+    (:md/sha256 "b15e398629e48f8434169de8f152c98cde52c812e92b44710a3656c5d34bad3e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6611)
+    (:md/sha256 "bf9a627b8496d4427a10b0d4771ba33ad5facb084a80a8f4b88f74debb8efcae"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "clj/README.md")
+    (:md/role :readme)
+    (:md/bytes 695)
+    (:md/sha256 "160c313b230829c5ce76beb8bd1e8c48f0b9b9057f525e0dbdbcc3cbb4bb061e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/adr/0001-hakken-is-a-decision-kernel-without-ingest.md")
+    (:md/role :adr)
+    (:md/bytes 7197)
+    (:md/sha256 "156b0bb8d7b803799cde8dbc4e90b44dfec0d623dc667386ebda43dc910096e0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 10135)
+    (:md/sha256 "018a114c32b98c3c5714f1714a113645f207dd8b85584e42240d381a217f4113"))
+
+)

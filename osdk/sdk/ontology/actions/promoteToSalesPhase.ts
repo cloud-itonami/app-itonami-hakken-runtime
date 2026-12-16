@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteToSalesPhase {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,6 +53,12 @@ export namespace promoteToSalesPhase {
       nullable: false;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     promotedAt: {
       displayName: 'PromotedAt';
       multiplicity: false;
@@ -58,6 +70,12 @@ export namespace promoteToSalesPhase {
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -74,9 +92,11 @@ export namespace promoteToSalesPhase {
   };
 
   /**
-   * Executes the phase_promotion pipeline stage to promote qualifying OEM candidate rows into the next sales phase.
+   * Creates a promotion record when an OEM candidate meets phase-promotion criteria.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -89,9 +109,13 @@ export namespace promoteToSalesPhase {
 
     readonly isReversible: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly promotedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly promotionScore: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +125,7 @@ export namespace promoteToSalesPhase {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes the phase_promotion pipeline stage to promote qualifying OEM candidate rows into the next sales phase.
+     * Creates a promotion record when an OEM candidate meets phase-promotion criteria.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteToSalesPhase.Params,
@@ -116,27 +140,30 @@ export namespace promoteToSalesPhase {
 }
 
 /**
- * Executes the phase_promotion pipeline stage to promote qualifying OEM candidate rows into the next sales phase.
+ * Creates a promotion record when an OEM candidate meets phase-promotion criteria.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isReversible
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} promotedAt
  * @param {ActionParam.PrimitiveType<"double">} promotionScore
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteToSalesPhase extends ActionDefinition<promoteToSalesPhase.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteToSalesPhase';
-    description: 'Executes the phase_promotion pipeline stage to promote qualifying OEM candidate rows into the next sales phase.';
+    description: 'Creates a promotion record when an OEM candidate meets phase-promotion criteria.';
     displayName: 'Promote to Sales Phase';
     modifiedEntities: {
       PromotionRecord: {
